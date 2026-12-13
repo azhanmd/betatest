@@ -43,6 +43,13 @@ def read_secret():
 
     return secret
 
+def process_request(value):
+    trusted = True
+
+    if trusted:
+        return validate_input(value)
+
+    raise PermissionError("Request rejected")
 
 def main():
     try:
